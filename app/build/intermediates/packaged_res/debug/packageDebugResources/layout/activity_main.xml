@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout principal – Clone Netflix
+    Filmes: John Wick | Máquina de Guerra | Atlas
+    Idiomas: pt-BR · it · en
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- ══════════════════════════════════════════════════════
+             GUIDELINES VERTICAIS  (usadas em todos os elementos internos)
+             guidelineStart  = 4%  do lado esquerdo
+             guidelineEnd    = 96% do lado esquerdo
+             ══════════════════════════════════════════════════════ -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.04"/>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.96"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             GUIDELINES HORIZONTAIS
+             linhaGuiaEsquerda = posição vertical dos botões (252dp)
+             linhaGuiaDireita  = fim da zona dos botões (308dp)
+             ══════════════════════════════════════════════════════ -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/linhaGuiaEsquerda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_begin="252dp"/>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/linhaGuiaDireita"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_begin="308dp"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             IMAGEM DE CAPA  (id=imageCapa)
+             Layout_width=0dp  Layout_Height=320dp  scaleType=centerCrop
+             Conectada às guidelines verticais — não ao parent
+             ══════════════════════════════════════════════════════ -->
+        <ImageView
+            android:id="@+id/imageCapa"
+            android:layout_width="0dp"
+            android:layout_height="320dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/poster_john_wick_capa"
+            android:contentDescription="@string/capa_desc"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- Gradiente escuro sobre a capa para legibilidade do texto -->
+        <View
+            android:id="@+id/gradientOverlay"
+            android:layout_width="0dp"
+            android:layout_height="330dp"
+            android:background="@drawable/gradient_overlay"
+            app:layout_constraintBottom_toBottomOf="@id/imageCapa"
+            app:layout_constraintEnd_toEndOf="@id/imageCapa"
+            app:layout_constraintStart_toStartOf="@id/imageCapa"
+            app:layout_constraintTop_toTopOf="@id/imageCapa" />
+
+        <!-- ══════════════════════════════════════════════════════
+             NAVBAR SUPERIOR – CHAIN HORIZONTAL BIDIRECIONAL (FIX #4)
+             imageView4 ←→ textView ←→ textView2 ←→ Logo
+             chainStyle = spread_inside
+             ══════════════════════════════════════════════════════ -->
+
+        <!-- Logo Netflix (id=imageView4) — CABEÇA da chain -->
+
+        <ImageView
+            android:id="@+id/imageView4"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="14dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_netflix_logo"
+            android:contentDescription="@string/app_name"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/textView"
+            app:layout_constraintTop_toTopOf="@id/imageCapa"/>
+
+        <!-- Séries (textView) -->
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/series"
+            android:textColor="@color/menu_navegacao"
+            android:textSize="13sp"
+            app:layout_constraintStart_toEndOf="@id/imageView4"
+            app:layout_constraintEnd_toStartOf="@id/textView2"
+            app:layout_constraintTop_toTopOf="@id/imageView4"
+            app:layout_constraintBottom_toBottomOf="@id/imageView4"/>
+
+        <!-- Filmes (textView2) -->
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filmes"
+            android:textColor="@color/menu_navegacao"
+            android:textSize="13sp"
+            app:layout_constraintStart_toEndOf="@id/textView"
+            app:layout_constraintEnd_toStartOf="@id/Logo"
+            app:layout_constraintTop_toTopOf="@id/textView"
+            app:layout_constraintBottom_toBottomOf="@id/textView"/>
+
+        <!-- Minha lista (id=Logo) — CAUDA da chain -->
+        <TextView
+            android:id="@+id/Logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/minha_lista"
+            android:textColor="@color/menu_navegacao"
+            android:textSize="13sp"
+            app:layout_constraintStart_toEndOf="@id/textView2"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintTop_toTopOf="@id/textView2"
+            app:layout_constraintBottom_toBottomOf="@id/textView2"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             TÍTULO DO FILME (id=imageView)
+             Constrained às guidelines verticais
+             ══════════════════════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/imageView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:gravity="center"
+            android:text="@string/titulo_filme"
+            android:textColor="@color/branco"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="6"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintBottom_toTopOf="@id/textEmpolgante"
+            app:layout_constraintTop_toBottomOf="@id/imageView4"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintVertical_bias="0.45"
+            tools:visibility="gone"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             TAGS DE GÊNERO – chain spread entre guideline2 e guideline3
+             ══════════════════════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/textEmpolgante"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tag1"
+            android:textColor="@color/branco"
+            android:textSize="12sp"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/textView5"
+            app:layout_constraintTop_toBottomOf="@id/imageView4"
+            app:layout_constraintBottom_toTopOf="@id/linhaGuiaEsquerda"/>
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tag2"
+            android:textColor="@color/branco"
+            android:textSize="12sp"
+            app:layout_constraintStart_toEndOf="@id/textEmpolgante"
+            app:layout_constraintEnd_toStartOf="@id/textView6"
+            app:layout_constraintTop_toTopOf="@id/textEmpolgante"
+            app:layout_constraintBottom_toBottomOf="@id/textEmpolgante"/>
+
+        <TextView
+            android:id="@+id/textView6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tag3"
+            android:textColor="@color/branco"
+            android:textSize="12sp"
+            app:layout_constraintStart_toEndOf="@id/textView5"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintTop_toTopOf="@id/textView5"
+            app:layout_constraintBottom_toBottomOf="@id/textView5"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             BOTÕES – chain spread  (posicionados via linhaGuiaEsquerda)
+             ══════════════════════════════════════════════════════ -->
+
+        <!-- Botão MINHA LISTA (id=button2) — cabeça da chain -->
+        <Button
+            android:id="@+id/button2"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@android:color/transparent"
+            android:drawableTop="@drawable/ic_adicionar"
+            android:drawablePadding="2dp"
+            android:padding="0dp"
+            android:text="@string/botao_minha_lista"
+            android:textColor="@color/branco"
+            android:textSize="8sp"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/button_assistir"
+            app:layout_constraintTop_toTopOf="@id/linhaGuiaEsquerda"/>
+
+        <!-- Botão ASSISTIR (id=button_assistir)
+             Layout_width=125dp  Layout_Height=51dp  drawableLeft=ic_executar (Tabela 1) -->
+        <Button
+            android:id="@+id/button_assistir"
+            android:layout_width="125dp"
+            android:layout_height="51dp"
+            android:drawableStart="@drawable/ic_executar"
+            android:drawablePadding="4dp"
+            android:text="@string/assistir"
+            android:textColor="@color/preto"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/branco"
+            app:layout_constraintStart_toEndOf="@id/button2"
+            app:layout_constraintEnd_toStartOf="@id/button3"
+            app:layout_constraintTop_toTopOf="@id/linhaGuiaEsquerda"/>
+
+        <!-- Botão DETALHES (id=button3) — cauda da chain -->
+        <Button
+            android:id="@+id/button3"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@android:color/transparent"
+            android:drawableTop="@drawable/ic_info"
+            android:drawablePadding="2dp"
+            android:padding="0dp"
+            android:text="@string/detalhes"
+            android:textColor="@color/branco"
+            android:textSize="8sp"
+            app:layout_constraintStart_toEndOf="@id/button_assistir"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintTop_toTopOf="@id/linhaGuiaEsquerda"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             SEÇÃO LANÇAMENTO
+             Constrained às guidelines — NÃO ao parent (FIX #6)
+             ══════════════════════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/lancamento"
+            android:textColor="@color/branco"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintTop_toBottomOf="@id/imageCapa"/>
+
+        <!-- Miniatura 1 – John Wick (imageView5)
+             START → guideline2  (FIX #6) -->
+        <ImageView
+            android:id="@+id/imageView5"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="4dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/poster_john_wick_thumb"
+            android:contentDescription="@string/filme1"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintEnd_toStartOf="@id/imageView2"
+            app:layout_constraintTop_toBottomOf="@id/textView4"/>
+
+        <!-- Miniatura 2 – Máquina de Guerra (imageView2) -->
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginEnd="4dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/poster_maquina_guerra"
+            android:contentDescription="@string/filme2"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/imageView5"
+            app:layout_constraintEnd_toStartOf="@id/imageView3"
+            app:layout_constraintTop_toTopOf="@id/imageView5"/>
+
+        <!-- Miniatura 3 – Atlas (imageView3)
+             END → guideline3  (FIX #6) -->
+        <ImageView
+            android:id="@+id/imageView3"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/poster_atlas"
+            android:contentDescription="@string/filme3"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/imageView2"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintTop_toTopOf="@id/imageView5"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             NOME DO ALUNO (FIX #3 + FIX #6 — entre guidelines)
+             ══════════════════════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/textViewNome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="28dp"
+            android:gravity="center"
+            android:text="@string/nome_aluno"
+            android:textColor="@color/menu_navegacao"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/guideline3"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@id/guideline2"
+            app:layout_constraintTop_toBottomOf="@id/imageView5"
+            app:layout_constraintVertical_bias="1.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

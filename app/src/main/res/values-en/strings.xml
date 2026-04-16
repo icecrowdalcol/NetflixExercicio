@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Netflix Exercise</string>
+    <string name="series">Series</string>
+    <string name="filmes">Movies</string>
+    <string name="minha_lista">My List</string>
+    <string name="titulo_filme"></string>
+    <string name="tag1">Action</string>
+    <string name="tag2">Intense</string>
+    <string name="tag3">Revenge</string>
+    <string name="assistir">Play</string>
+    <string name="botao_minha_lista">MY LIST</string>
+    <string name="detalhes">MORE INFO</string>
+    <string name="lancamento">New Releases</string>
+    <string name="filme1">John Wick</string>
+    <string name="filme2">War Machine</string>
+    <string name="filme3">Atlas</string>
+    <string name="nome_aluno">Student: Enzo Dalcol de Almeida</string>
+    <string name="assistir_toast">Playing John Wick…</string>
+    <string name="lista_toast">Added to My List!</string>
+    <string name="detalhes_toast">Opening details…</string>
+    <string name="capa_desc">Movie cover image</string>
+</resources>

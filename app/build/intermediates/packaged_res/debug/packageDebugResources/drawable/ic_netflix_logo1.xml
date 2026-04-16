@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="48">
+
+    <!-- Netflix N vermelho, fundo transparente -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="
+        M8,2
+        L8,46
+        L18,46
+        L18,20
+        L28,46
+        L38,46
+        L28,20
+        L38,2
+        L28,2
+        L23,16
+        L18,2
+        Z" />
+    <path
+        android:fillColor="#B81D24"
+        android:pathData="
+        M28,2
+        L38,2
+        L28,20
+        Z" />
+    <path
+        android:fillColor="#B81D24"
+        android:pathData="
+        M18,46
+        L28,46
+        L28,20
+        Z" />
+</vector>

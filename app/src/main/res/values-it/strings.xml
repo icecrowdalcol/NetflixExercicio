@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Netflix Esercizio</string>
+    <string name="series">Serie</string>
+    <string name="filmes">Film</string>
+    <string name="minha_lista">La mia lista</string>
+    <string name="titulo_filme"></string>
+    <string name="tag1">Azione</string>
+    <string name="tag2">Intenso</string>
+    <string name="tag3">Vendetta</string>
+    <string name="assistir">Guarda</string>
+    <string name="botao_minha_lista">LA MIA LISTA</string>
+    <string name="detalhes">DETTAGLI</string>
+    <string name="lancamento">Uscite</string>
+    <string name="filme1">John Wick</string>
+    <string name="filme2">Macchina da Guerra</string>
+    <string name="filme3">Atlas</string>
+    <string name="nome_aluno">Studente: Enzo Dalcol de Almeida</string>
+    <string name="assistir_toast">Riproduzione di John Wick…</string>
+    <string name="lista_toast">Aggiunto alla mia lista!</string>
+    <string name="detalhes_toast">Apertura dettagli…</string>
+    <string name="capa_desc">Immagine di copertina del film</string>
+</resources>

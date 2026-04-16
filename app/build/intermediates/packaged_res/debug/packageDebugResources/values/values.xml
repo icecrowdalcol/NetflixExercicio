@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="branco">#FFFFFFFF</color>
+    <color name="fundo">#171417</color>
+    <color name="menu_navegacao">@color/branco</color>
+    <color name="preto">#FF000000</color>
+    <color name="primaria">#E70001</color>
+    <color name="primaria_variacao">#AA0407</color>
+    <color name="rosa">#E9457E</color>
+    <color name="secundaria">#f70000</color>
+    <color name="verde">#4CAF50</color>
+    <string name="app_name">Netflix Exercício</string>
+    <string name="assistir">Assistir</string>
+    <string name="assistir_toast">Reproduzindo John Wick…</string>
+    <string name="botao_minha_lista">MINHA LISTA</string>
+    <string name="capa_desc">Imagem de capa do filme</string>
+    <string name="detalhes">DETALHES</string>
+    <string name="detalhes_toast">Abrindo detalhes…</string>
+    <string name="filme1">John Wick</string>
+    <string name="filme2">Máquina de Guerra</string>
+    <string name="filme3">Atlas</string>
+    <string name="filmes">Filmes</string>
+    <string name="lancamento">Lançamento</string>
+    <string name="lista_toast">Adicionado à Minha Lista!</string>
+    <string name="minha_lista">Minha lista</string>
+    <string name="nome_aluno">Aluno: Enzo Dalcol de Almeida</string>
+    <string name="series">Séries</string>
+    <string name="tag1">Ação</string>
+    <string name="tag2">Intenso</string>
+    <string name="tag3">Vingança</string>
+    <string name="titulo_filme"/>
+    <style name="Theme.Netflix" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primaria</item>
+        <item name="colorSecondary">@color/secundaria</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+    </style>
+</resources>
